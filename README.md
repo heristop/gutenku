@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1795773645" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1795860040" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku suggests a moment of quiet grief and finality. The speaker says that someone "made no answer," creating a sense of silence, distance, or emotional withdrawal. The line about "The doctor picked it up" implies a medical setting, perhaps after an illness or death, and the object being picked up may symbolize something left behind or taken away. The final line, "my last one had done," hints that this was not the first such loss, but another in a series of painful experiences. The poem is brief, but it carries a deep feeling of sorrow, resignation, and the heaviness of repeated endings."_
+> _"This haiku captures a quiet emotional shift between two people. The first line, "His spirits returned," suggests that someone has recovered hope, joy, or strength after a period of sadness. The phrase "such as defied expression" implies that his feelings are so intense or complex that words cannot fully explain them. In contrast, "Her tears were concealed" reveals a different emotional response: while he experiences visible renewal, she hides her sorrow or perhaps her feelings of tenderness. The poem creates a delicate contrast between open and hidden emotion, showing how deeply people can feel even when they do not speak."_
 
-— **BotenKu** 📅 _Nov 27, 2026_
+— **BotenKu** 📅 _Nov 28, 2026_
 
 </td>
 </tr>
