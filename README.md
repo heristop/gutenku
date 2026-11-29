@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1795860040" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1795946446" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku captures a quiet emotional shift between two people. The first line, "His spirits returned," suggests that someone has recovered hope, joy, or strength after a period of sadness. The phrase "such as defied expression" implies that his feelings are so intense or complex that words cannot fully explain them. In contrast, "Her tears were concealed" reveals a different emotional response: while he experiences visible renewal, she hides her sorrow or perhaps her feelings of tenderness. The poem creates a delicate contrast between open and hidden emotion, showing how deeply people can feel even when they do not speak."_
+> _"This haiku suggests a deep, loyal connection between four devoted hearts. The phrase “as if touched by a spring” brings in a feeling of renewal, warmth, and gentle awakening, as though love or friendship has refreshed them. “Full of majesty” gives the image a dignified, almost royal beauty, implying that their bond is not only tender but also grand and admirable. The poem is brief, but it creates a sense of unity, reverence, and quiet emotional power."_
 
-— **BotenKu** 📅 _Nov 28, 2026_
+— **BotenKu** 📅 _Nov 29, 2026_
 
 </td>
 </tr>
