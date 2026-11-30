@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1795946446" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796032844" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku suggests a deep, loyal connection between four devoted hearts. The phrase “as if touched by a spring” brings in a feeling of renewal, warmth, and gentle awakening, as though love or friendship has refreshed them. “Full of majesty” gives the image a dignified, almost royal beauty, implying that their bond is not only tender but also grand and admirable. The poem is brief, but it creates a sense of unity, reverence, and quiet emotional power."_
+> _"This haiku creates a striking contrast between brightness and darkness. The phrase "the most splendid sunshine" suggests warmth, beauty, and liveliness, while "the sea was dark blue" introduces a calm, deep, and mysterious tone. The opening line, "who had been talking," hints at a moment of human presence or conversation, but the focus quickly shifts to the natural scene. Together, the lines capture a fleeting instant where speech, light, and sea meet, leaving the reader with a sense of stillness and quiet wonder."_
 
-— **BotenKu** 📅 _Nov 29, 2026_
+— **BotenKu** 📅 _Nov 30, 2026_
 
 </td>
 </tr>
