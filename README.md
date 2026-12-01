@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796032844" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796119234" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku creates a striking contrast between brightness and darkness. The phrase "the most splendid sunshine" suggests warmth, beauty, and liveliness, while "the sea was dark blue" introduces a calm, deep, and mysterious tone. The opening line, "who had been talking," hints at a moment of human presence or conversation, but the focus quickly shifts to the natural scene. Together, the lines capture a fleeting instant where speech, light, and sea meet, leaving the reader with a sense of stillness and quiet wonder."_
+> _"This haiku captures a moment of sudden shock and disappointment. The speaker arrives at a house expecting something ordinary or hopeful, but is immediately struck by the realization that something is seriously wrong. The phrase "to my utter amazement" suggests surprise, while "things are going badly" creates a sense of unease and distress. The poem’s power lies in its simplicity: in just a few words, it conveys tension, uncertainty, and the emotional weight of an unexpected situation."_
 
-— **BotenKu** 📅 _Nov 30, 2026_
+— **BotenKu** 📅 _Dec 01, 2026_
 
 </td>
 </tr>
