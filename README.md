@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796119234" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796205652" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku captures a moment of sudden shock and disappointment. The speaker arrives at a house expecting something ordinary or hopeful, but is immediately struck by the realization that something is seriously wrong. The phrase "to my utter amazement" suggests surprise, while "things are going badly" creates a sense of unease and distress. The poem’s power lies in its simplicity: in just a few words, it conveys tension, uncertainty, and the emotional weight of an unexpected situation."_
+> _"This haiku creates a tense, quiet moment. The phrase "like a stone figure" suggests someone standing still, emotionless, or unable to act, almost like a statue. "My guardian saw what passed" implies that a protector noticed something moving by—perhaps a person, an event, or a threat. The final line, "Our suspense was short," reveals that the moment of fear or uncertainty did not last long. Together, the haiku captures a brief scene of alertness, stillness, and quick relief, using simple language to build atmosphere and then release it."_
 
-— **BotenKu** 📅 _Dec 01, 2026_
+— **BotenKu** 📅 _Dec 02, 2026_
 
 </td>
 </tr>
