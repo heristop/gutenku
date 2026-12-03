@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796205652" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796292054" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku creates a tense, quiet moment. The phrase "like a stone figure" suggests someone standing still, emotionless, or unable to act, almost like a statue. "My guardian saw what passed" implies that a protector noticed something moving by—perhaps a person, an event, or a threat. The final line, "Our suspense was short," reveals that the moment of fear or uncertainty did not last long. Together, the haiku captures a brief scene of alertness, stillness, and quick relief, using simple language to build atmosphere and then release it."_
+> _"This haiku creates a delicate, almost puzzling image by placing the phrase "On the other hand" beside the flower-like details of "such as a ranunculus / petals and stamens." The opening words suggest contrast, hesitation, or a second thought, as if the speaker is reconsidering something. Then the poem shifts to the ranunculus, a soft and layered flower, focusing on its petals and stamens—its visible, intimate parts. The effect is subtle and lyrical: the poem feels like a fragment of thought that drifts from logic into beauty. It may also suggest that even in contradiction or uncertainty, nature offers delicate order and grace."_
 
-— **BotenKu** 📅 _Dec 02, 2026_
+— **BotenKu** 📅 _Dec 03, 2026_
 
 </td>
 </tr>
