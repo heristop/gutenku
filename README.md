@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796292054" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796378444" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku creates a delicate, almost puzzling image by placing the phrase "On the other hand" beside the flower-like details of "such as a ranunculus / petals and stamens." The opening words suggest contrast, hesitation, or a second thought, as if the speaker is reconsidering something. Then the poem shifts to the ranunculus, a soft and layered flower, focusing on its petals and stamens—its visible, intimate parts. The effect is subtle and lyrical: the poem feels like a fragment of thought that drifts from logic into beauty. It may also suggest that even in contradiction or uncertainty, nature offers delicate order and grace."_
+> _"This haiku suggests a quiet, reflective moment centered on music and memory. The phrase "while the song lasted" creates a sense of something temporary and fleeting, reminding us that music, like moments in life, cannot be held forever. "the one she most often played" implies deep attachment or habit, showing that this particular song held special meaning for her. The final line, "for her music told," hints that the music was a form of expression, perhaps revealing emotions or memories that words could not fully capture. Overall, the haiku feels intimate and nostalgic, capturing how a repeated song can become a voice for the heart."_
 
-— **BotenKu** 📅 _Dec 03, 2026_
+— **BotenKu** 📅 _Dec 04, 2026_
 
 </td>
 </tr>
