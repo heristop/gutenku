@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796378444" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796464842" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku suggests a quiet, reflective moment centered on music and memory. The phrase "while the song lasted" creates a sense of something temporary and fleeting, reminding us that music, like moments in life, cannot be held forever. "the one she most often played" implies deep attachment or habit, showing that this particular song held special meaning for her. The final line, "for her music told," hints that the music was a form of expression, perhaps revealing emotions or memories that words could not fully capture. Overall, the haiku feels intimate and nostalgic, capturing how a repeated song can become a voice for the heart."_
+> _"This haiku captures a moment of tension and contrast. The opening phrase, "On the contrary," immediately suggests surprise or reversal, preparing the reader for an unexpected reaction. The image of being "stuck in the river" creates a sense of helplessness, movement interrupted by obstacle or danger. In contrast, Rowena’s shuddering reveals fear, discomfort, or emotional vulnerability, making the scene feel tense and uneasy. The poem is brief, but it effectively uses contrast and physical imagery to suggest a deeper emotional response to an unsettling situation."_
 
-— **BotenKu** 📅 _Dec 04, 2026_
+— **BotenKu** 📅 _Dec 05, 2026_
 
 </td>
 </tr>
