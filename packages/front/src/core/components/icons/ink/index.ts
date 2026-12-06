@@ -143,6 +143,7 @@ export const Sun = createInkIcon('Sun', INK_PATHS.Sun);
 export const Target = createInkIcon('Target', INK_PATHS.Target);
 export const Trophy = createInkIcon('Trophy', INK_PATHS.Trophy);
 export const Twitter = createInkIcon('Twitter', INK_PATHS.Twitter);
+export const Upload = createInkIcon('Upload', INK_PATHS.Upload);
 export const User = createInkIcon('User', INK_PATHS.User);
 export const Volume2 = createInkIcon('Volume2', INK_PATHS.Volume2);
 export const VolumeX = createInkIcon('VolumeX', INK_PATHS.VolumeX);
