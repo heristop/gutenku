@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796464842" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796551242" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku captures a moment of tension and contrast. The opening phrase, "On the contrary," immediately suggests surprise or reversal, preparing the reader for an unexpected reaction. The image of being "stuck in the river" creates a sense of helplessness, movement interrupted by obstacle or danger. In contrast, Rowena’s shuddering reveals fear, discomfort, or emotional vulnerability, making the scene feel tense and uneasy. The poem is brief, but it effectively uses contrast and physical imagery to suggest a deeper emotional response to an unsettling situation."_
+> _"This haiku reflects on the art of writing in a concise and effortless-seeming way. It suggests that even when something feels easy to express, true skill lies in delivering meaning in only a few words. The phrase highlights the power of brevity: a writer can communicate depth, clarity, and beauty without being verbose. Overall, the poem celebrates the elegance of economy in language, where little is said, yet much is understood."_
 
-— **BotenKu** 📅 _Dec 05, 2026_
+— **BotenKu** 📅 _Dec 06, 2026_
 
 </td>
 </tr>
