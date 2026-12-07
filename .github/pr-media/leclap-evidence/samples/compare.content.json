@@ -1,0 +1,36 @@
+{
+  "ticket": "Sample: compare",
+  "summary": "The same journal flow by day and by night, side by side",
+  "sides": {
+    "before": { "chip": "Day theme" },
+    "after": { "chip": "Night theme" }
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "clipSeconds": 6.2,
+      "freeze": { "at": 4.2 },
+      "sides": [
+        {
+          "capture": "../../../../build/evidence/leclap-evidence/samples/desktop-day.webm",
+          "cursor": "../../../../build/evidence/leclap-evidence/samples/desktop-day.cursor.json",
+          "trim": 1.3,
+          "highlight": { "x": 391, "y": 135, "w": 562, "h": 116 },
+          "callout": "Ink on paper",
+          "pane": { "title": "By day", "desc": "Sumi ink on warm paper." }
+        },
+        {
+          "capture": "../../../../build/evidence/leclap-evidence/samples/desktop-night.webm",
+          "cursor": "../../../../build/evidence/leclap-evidence/samples/desktop-night.cursor.json",
+          "trim": 0.14,
+          "highlight": { "x": 391, "y": 135, "w": 562, "h": 116 },
+          "callout": "Gofun white on sumi",
+          "pane": {
+            "title": "By night",
+            "desc": "The same page on dark sumi paper."
+          }
+        }
+      ]
+    }
+  ]
+}

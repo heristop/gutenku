@@ -1,0 +1,29 @@
+{
+  "ticket": "Sample: phone",
+  "summary": "A phone walkthrough: a redacted byline and a synthesized cursor",
+  "viewports": [
+    {
+      "name": "phone",
+      "mode": "walkthrough",
+      "orientation": "portrait",
+      "clipSeconds": 6.5,
+      "steps": [
+        { "at": 0.5, "text": "The byline is synthetic, and pixelated" },
+        {
+          "at": 2.05,
+          "text": "Contents fold away on a phone",
+          "focus": { "x": 18, "y": 311, "w": 199, "h": 56 }
+        },
+        { "at": 3.6, "text": "and open in place" }
+      ],
+      "sides": [
+        {
+          "capture": "../../../../build/evidence/leclap-evidence/samples/phone.webm",
+          "trim": 2,
+          "redact": [{ "x": 70, "y": 274, "w": 293, "h": 33 }],
+          "pane": { "title": "The article on a phone" }
+        }
+      ]
+    }
+  ]
+}
