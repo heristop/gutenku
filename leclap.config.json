@@ -21,7 +21,11 @@
   ],
   "evidence": {
     "fonts": [
-      { "family": "JMH Typewriter", "src": "JMH Typewriter.ttf", "weight": 400 }
+      {
+        "family": "JMH Typewriter",
+        "src": "JMH Typewriter.ttf",
+        "weight": 400
+      }
     ],
     "theme": {
       "surface": "#f5efe3",
@@ -49,6 +53,9 @@
         "color": "#264348",
         "sound": true
       }
+    },
+    "poster": {
+      "bar": false
     }
   }
 }
