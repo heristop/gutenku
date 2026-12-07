@@ -27,10 +27,8 @@ import {
   secondsUntilNextRollover,
 } from '~/domain/services/DailyHaikuSchedule';
 import { createLogger } from '~/infrastructure/services/Logger';
-import { runWithOpenAIScope } from '~/infrastructure/external/openai-scope';
 import {
   type AIAccess,
-  openAIScopeFor,
   resolveAIAccess,
 } from '~/presentation/graphql/ai-access';
 import { isAIImageTheme } from '~/shared/themes/names';
@@ -383,10 +381,7 @@ export function createDailyHaikuRouter(
 
     try {
       // Drawn themes and denied requests run with no OpenAI key at all
-      const image = await runWithOpenAIScope(
-        openAIScopeFor(access ?? { allowed: false }),
-        () => drawDailyHaiku(loaded.record, theme),
-      );
+      const image = await drawDailyHaiku(loaded.record, theme, access);
 
       res.set('Cache-Control', 'private, no-store').json({
         ...toPublicDailyHaiku(loaded.record, resolvePublicBaseUrl(req), now()),

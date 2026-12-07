@@ -19,7 +19,10 @@ import {
 } from '~/presentation/rest/daily-haiku-router';
 import type { RenderDailyHaikuImage } from '~/presentation/rest/daily-haiku-image';
 import { STATIC_THEMES } from '~/shared/themes/names';
-import { currentOpenAIKey } from '~/infrastructure/external/openai-scope';
+import {
+  currentOpenAIKey,
+  reportOpenAIFailure,
+} from '~/infrastructure/external/openai-scope';
 import type { DailyHaikuRecordWithNeighbours } from '~/application/queries/daily-haiku/GetDailyHaikuQuery';
 
 const NOW = new Date('2026-10-23T12:00:00.000Z');
@@ -269,6 +272,50 @@ describe('daily haiku REST API image', () => {
 
       expect((await res.json()).theme).toBe('sumie');
       expect(usedKey).toBe(visitorKey);
+    });
+
+    it('does not keep a painting whose AI call failed', async () => {
+      const FALLBACK = Buffer.from('ffd8ffe1', 'hex');
+      renderDailyHaikuImage.mockImplementationOnce(async () => {
+        reportOpenAIFailure({ status: 401 });
+
+        return FALLBACK;
+      });
+
+      const failed = await (await draw('?theme=sumie')).json();
+      const retried = await (await draw('?theme=sumie')).json();
+
+      expect(failed.image).toBe(FALLBACK.toString('base64'));
+      expect(retried.image).toBe(JPEG.toString('base64'));
+      expect(renderDailyHaikuImage).toHaveBeenCalledTimes(2);
+    });
+
+    it("never shares a painting made on a visitor's own key", async () => {
+      const visitor = { 'x-openai-key': `sk-${'v'.repeat(32)}` };
+      renderDailyHaikuImage.mockImplementationOnce(async () => {
+        reportOpenAIFailure({ status: 401 });
+
+        return Buffer.from('ffd8ffe1', 'hex');
+      });
+
+      await draw('?theme=sumie', visitor);
+      const server = await (await draw('?theme=sumie')).json();
+      await draw('?theme=sumie', visitor);
+
+      expect(server.image).toBe(JPEG.toString('base64'));
+      expect(renderDailyHaikuImage).toHaveBeenCalledTimes(3);
+    });
+
+    it("keeps a visitor's painting out of the in-flight server one", async () => {
+      const visitor = { 'x-openai-key': `sk-${'v'.repeat(32)}` };
+
+      await Promise.all([
+        draw('?theme=ukiyoe', visitor),
+        draw('?theme=ukiyoe'),
+        draw('?theme=ukiyoe', visitor),
+      ]);
+
+      expect(renderDailyHaikuImage).toHaveBeenCalledTimes(3);
     });
 
     it('runs AI paintings through the AI rate limiter', async () => {
