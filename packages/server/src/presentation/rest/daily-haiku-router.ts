@@ -28,6 +28,11 @@ import {
 } from '~/domain/services/DailyHaikuSchedule';
 import { createLogger } from '~/infrastructure/services/Logger';
 import {
+  type AIAccess,
+  resolveAIAccess,
+} from '~/presentation/graphql/ai-access';
+import { isAIImageTheme } from '~/shared/themes/names';
+import {
   cardEtag,
   resolvePublicBaseUrl,
   toPublicDailyHaiku,
@@ -74,6 +79,8 @@ export interface DailyHaikuRouterOptions {
   fetchDailyHaikuPage?: FetchDailyHaikuPage;
   renderDailyHaikuImage?: RenderDailyHaikuImage;
   limiter?: RequestHandler;
+  // Runs before each AI painting only (the GraphQL AI limiter)
+  aiLimiter?: RequestHandler;
   now?: () => Date;
 }
 
@@ -311,8 +318,9 @@ export function createDailyHaikuRouter(
       );
   });
 
-  // The day's details with the haiku drawn in a theme (base64 JPEG)
-  router.get('/image', async (req, res) => {
+  // Picks the theme to draw. An AI theme needs the same access as on
+  // GraphQL; denied, a drawn theme stands in so the image still comes back
+  const chooseImageTheme: RequestHandler = (req, res, next) => {
     const theme = resolveImageTheme(readQueryParam(req, 'theme'));
 
     if (!theme) {
@@ -326,6 +334,45 @@ export function createDailyHaikuRouter(
       return;
     }
 
+    res.locals.theme = theme;
+
+    if (!isAIImageTheme(theme)) {
+      next();
+
+      return;
+    }
+
+    const access = resolveAIAccess(
+      req.get('x-internal-key'),
+      req.get('x-openai-key'),
+    );
+
+    if (!access.allowed) {
+      res.locals.theme = resolveImageTheme();
+      next();
+
+      return;
+    }
+
+    res.locals.aiAccess = access;
+    res.locals.paintsWithAI = true;
+    next();
+  };
+
+  const limitAIPaintings: RequestHandler = (req, res, next) => {
+    if (!res.locals.paintsWithAI || !options.aiLimiter) {
+      next();
+
+      return;
+    }
+
+    return options.aiLimiter(req, res, next);
+  };
+
+  // The day's details with the haiku drawn in a theme (base64 JPEG)
+  router.get('/image', chooseImageTheme, limitAIPaintings, async (req, res) => {
+    const theme = res.locals.theme as string;
+    const access = res.locals.aiAccess as AIAccess | undefined;
     const loaded = await load(req, res, 'date', false);
 
     if (!loaded) {
@@ -333,7 +380,8 @@ export function createDailyHaikuRouter(
     }
 
     try {
-      const image = await drawDailyHaiku(loaded.record, theme);
+      // Drawn themes and denied requests run with no OpenAI key at all
+      const image = await drawDailyHaiku(loaded.record, theme, access);
 
       res.set('Cache-Control', 'private, no-store').json({
         ...toPublicDailyHaiku(loaded.record, resolvePublicBaseUrl(req), now()),
