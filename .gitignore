@@ -27,3 +27,6 @@ packages/front/public/covers
 
 # Impeccable hook cache (local paths, per session)
 .impeccable/hook.cache.json
+
+# LeClap evidence: raw captures, scratch renders and the Playwright install (see .agents/skills/pr-evidence)
+/build/
