@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1796551242" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796637644" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku reflects on the art of writing in a concise and effortless-seeming way. It suggests that even when something feels easy to express, true skill lies in delivering meaning in only a few words. The phrase highlights the power of brevity: a writer can communicate depth, clarity, and beauty without being verbose. Overall, the poem celebrates the elegance of economy in language, where little is said, yet much is understood."_
+> _"This haiku creates a mysterious and unsettling mood. The phrase "What a doleful night" suggests sadness, loneliness, or grief, as if the night itself is heavy with sorrow. The line "must be holding on up there" gives the feeling that something unseen is lingering above, perhaps the darkness, a memory, or an emotional burden. The final line, "The closet whispered," adds an eerie and imaginative touch, making the ordinary closet seem alive and secretive. Together, the haiku blends melancholy with quiet suspense, inviting the reader to sense both emotional darkness and a hint of the supernatural."_
 
-— **BotenKu** 📅 _Dec 06, 2026_
+— **BotenKu** 📅 _Dec 07, 2026_
 
 </td>
 </tr>
