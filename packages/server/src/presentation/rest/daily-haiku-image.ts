@@ -45,9 +45,7 @@ export const defaultRenderDailyHaikuImage: RenderDailyHaikuImage = async (
  * which picks among the drawn themes only — AI paintings must be named.
  * Null when the name is unknown.
  */
-export function resolveImageTheme(
-  requested: string | undefined,
-): string | null {
+export function resolveImageTheme(requested?: string): string | null {
   const theme = (requested ?? 'random').trim().toLowerCase();
 
   if (theme === 'random') {

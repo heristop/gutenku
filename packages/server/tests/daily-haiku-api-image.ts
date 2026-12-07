@@ -9,7 +9,8 @@ import {
   it,
   vi,
 } from 'vitest';
-import express from 'express';
+import express, { type RequestHandler } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import {
@@ -18,6 +19,7 @@ import {
 } from '~/presentation/rest/daily-haiku-router';
 import type { RenderDailyHaikuImage } from '~/presentation/rest/daily-haiku-image';
 import { STATIC_THEMES } from '~/shared/themes/names';
+import { currentOpenAIKey } from '~/infrastructure/external/openai-scope';
 import type { DailyHaikuRecordWithNeighbours } from '~/application/queries/daily-haiku/GetDailyHaikuQuery';
 
 const NOW = new Date('2026-10-23T12:00:00.000Z');
@@ -46,6 +48,7 @@ describe('daily haiku REST API image', () => {
   let baseUrl: string;
   const fetchDailyHaiku = vi.fn<FetchDailyHaiku>();
   const renderDailyHaikuImage = vi.fn<RenderDailyHaikuImage>();
+  const aiLimiter = vi.fn<RequestHandler>();
 
   beforeAll(async () => {
     const app = express();
@@ -54,6 +57,7 @@ describe('daily haiku REST API image', () => {
       createDailyHaikuRouter({
         fetchDailyHaiku,
         renderDailyHaikuImage,
+        aiLimiter,
         now: () => NOW,
       }),
     );
@@ -81,14 +85,19 @@ describe('daily haiku REST API image', () => {
     );
     renderDailyHaikuImage.mockReset();
     renderDailyHaikuImage.mockResolvedValue(JPEG);
+    aiLimiter.mockReset();
+    aiLimiter.mockImplementation((_req, _res, next) => next());
+    // Local development with the server's key: AI is allowed
+    vi.stubEnv('NODE_ENV', 'test');
+    vi.stubEnv('OPENAI_API_KEY', 'sk-server');
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
   });
 
-  const draw = (query = '') =>
-    fetch(`${baseUrl}/api/daily-haiku/image${query}`);
+  const draw = (query = '', headers: Record<string, string> = {}) =>
+    fetch(`${baseUrl}/api/daily-haiku/image${query}`, { headers });
 
   it('returns the day with the haiku drawn in the asked theme', async () => {
     const res = await draw('?date=2026-10-23&theme=GreenTea');
@@ -178,5 +187,139 @@ describe('daily haiku REST API image', () => {
 
     expect((await draw('?theme=greentea')).status).toBe(401);
     expect(renderDailyHaikuImage).not.toHaveBeenCalled();
+  });
+
+  describe('AI themes', () => {
+    const TOKEN = { authorization: 'Bearer secret-token' };
+
+    const inProduction = () => {
+      vi.stubEnv('NODE_ENV', 'production');
+      vi.stubEnv('DAILY_HAIKU_API_TOKENS', 'secret-token');
+      vi.stubEnv('INTERNAL_API_KEY', 'internal-secret');
+    };
+
+    it('draws a static theme instead when AI is denied', async () => {
+      inProduction();
+
+      const res = await draw('?theme=sumie', TOKEN);
+      const body = await res.json();
+
+      expect(res.status).toBe(200);
+      expect(STATIC_THEMES).toContain(body.theme);
+      expect(renderDailyHaikuImage).toHaveBeenCalledTimes(1);
+      expect(renderDailyHaikuImage).toHaveBeenCalledWith(
+        expect.anything(),
+        body.theme,
+        false,
+      );
+      expect(aiLimiter).not.toHaveBeenCalled();
+    });
+
+    it('draws a static theme instead when the server has no OpenAI key', async () => {
+      vi.stubEnv('OPENAI_API_KEY', '');
+
+      const body = await (await draw('?theme=ukiyoe')).json();
+
+      expect(STATIC_THEMES).toContain(body.theme);
+      expect(renderDailyHaikuImage).toHaveBeenCalledWith(
+        expect.anything(),
+        body.theme,
+        false,
+      );
+    });
+
+    it('paints the AI theme with the internal key, on the server key', async () => {
+      inProduction();
+      let usedKey: string | undefined;
+      renderDailyHaikuImage.mockImplementation(async () => {
+        usedKey = currentOpenAIKey();
+
+        return JPEG;
+      });
+
+      const res = await draw('?theme=sumie', {
+        ...TOKEN,
+        'x-internal-key': 'internal-secret',
+      });
+
+      expect(res.status).toBe(200);
+      expect((await res.json()).theme).toBe('sumie');
+      expect(renderDailyHaikuImage).toHaveBeenCalledWith(
+        expect.anything(),
+        'sumie',
+        true,
+      );
+      expect(usedKey).toBe('sk-server');
+    });
+
+    it("paints the AI theme on the visitor's own OpenAI key", async () => {
+      inProduction();
+      const visitorKey = `sk-${'v'.repeat(32)}`;
+      let usedKey: string | undefined;
+      renderDailyHaikuImage.mockImplementation(async () => {
+        usedKey = currentOpenAIKey();
+
+        return JPEG;
+      });
+
+      const res = await draw('?theme=sumie', {
+        ...TOKEN,
+        'x-openai-key': visitorKey,
+      });
+
+      expect((await res.json()).theme).toBe('sumie');
+      expect(usedKey).toBe(visitorKey);
+    });
+
+    it('runs AI paintings through the AI rate limiter', async () => {
+      aiLimiter.mockImplementation((_req, res) => {
+        res.status(429).json({ error: 'rate_limited' });
+      });
+
+      const res = await draw('?theme=sumie');
+
+      expect(res.status).toBe(429);
+      expect(aiLimiter).toHaveBeenCalledTimes(1);
+      expect(renderDailyHaikuImage).not.toHaveBeenCalled();
+    });
+
+    it('keeps static themes out of the AI rate limiter', async () => {
+      const res = await draw('?theme=watermark');
+
+      expect(res.status).toBe(200);
+      expect(aiLimiter).not.toHaveBeenCalled();
+    });
+
+    it('lets a real AI limiter count AI paintings only', async () => {
+      const app = express();
+      app.use(
+        '/api/daily-haiku',
+        createDailyHaikuRouter({
+          fetchDailyHaiku,
+          renderDailyHaikuImage,
+          aiLimiter: rateLimit({ windowMs: 60_000, limit: 1 }),
+          now: () => NOW,
+        }),
+      );
+      const limited = app.listen(0);
+      await new Promise((resolve) => {
+        limited.once('listening', resolve);
+      });
+      const url = `http://127.0.0.1:${(limited.address() as AddressInfo).port}/api/daily-haiku/image`;
+
+      try {
+        const statuses = [];
+
+        for (const theme of ['sumie', 'greentea', 'ukiyoe', 'catalogue']) {
+          statuses.push((await fetch(`${url}?theme=${theme}`)).status);
+        }
+
+        expect(statuses).toEqual([200, 200, 429, 200]);
+      } finally {
+        await new Promise((resolve) => {
+          limited.close(resolve);
+        });
+      }
+    });
   });
 });

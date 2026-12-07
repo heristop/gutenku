@@ -126,7 +126,9 @@ const aiLimiter = rateLimit({
   message: {
     errors: [{ message: 'Rate limit exceeded for AI operations' }],
   },
-  skip: (req) => !requestInvokesAI(req.body as GraphQLBody),
+  // The daily haiku router flags its AI paintings; GraphQL is parsed
+  skip: (req, res) =>
+    !res.locals.paintsWithAI && !requestInvokesAI(req.body as GraphQLBody),
 });
 
 interface MyContext {
@@ -224,7 +226,7 @@ async function listen(port: number) {
   // Public read-only daily haiku API (own CORS policy, see the router).
   app.use(
     DAILY_HAIKU_BASE_PATH,
-    createDailyHaikuRouter({ limiter: generalLimiter }),
+    createDailyHaikuRouter({ limiter: generalLimiter, aiLimiter }),
   );
 
   // bodyParser must run before the rate limiter so the GraphQL body is parsed
