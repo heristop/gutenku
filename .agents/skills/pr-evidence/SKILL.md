@@ -7,7 +7,7 @@ description: Use when opening or updating a pull request whose diff changes what
 
 A pull request that changes the front end is easier to review when it shows the change. GutenKu renders that proof with [LeClap](https://github.com/heristop/leclap): two runs of the same flow (the merge base and the branch), side by side in a short video, or a captioned walkthrough when there is nothing to compare. The house style is the root [`leclap.config.json`](../../../leclap.config.json); each pull request writes one content file.
 
-Pinned CLI: **`@leclap/cli@0.8.1`**, run with `npx -y @leclap/cli@0.8.1 …` (no dependency to install). The full reference of every key is LeClap's [`docs/evidence-video.md`](https://github.com/heristop/leclap/blob/main/docs/evidence-video.md).
+CLI: **`@leclap/cli` 0.9.0**, a root dev dependency (with `playwright-core`, which `leclap capture` drives), run with `pnpm exec leclap …`. Install Chromium once with `pnpm exec playwright-core install chromium` if no browser is cached. The full reference of every key is LeClap's [`docs/evidence-video.md`](https://github.com/heristop/leclap/blob/main/docs/evidence-video.md).
 
 ## When to film
 
@@ -30,11 +30,11 @@ git diff --name-only origin/main...HEAD | grep -E '^packages/front/(src|public|c
 Work from two worktrees, one on the merge base and one on the branch, so both sides run the real code.
 
 - **Dev server**: start your own Vite on a free port in each worktree (`pnpm --filter @gutenku/shared build`, then `cd packages/front && npx vite --port <free> --strictPort`). Never stop a server you did not start. Pages that only read static content (blog, about, haiku generator shell) need no API; pages that query GraphQL need `pnpm --filter @gutenku/server dev` and MongoDB (`make docker-up`), on the same data for both sides.
-- **Playwright** is not a repository dependency. Install it once in the git-ignored `build/` folder: `npm i --no-save --no-package-lock --prefix build/evidence-tools playwright` (and `npx playwright install chromium` if no browser is cached). Recording scripts load it with `createRequire(join(root, 'build/evidence-tools/'))('playwright')`. Use a standalone script, not a Playwright MCP session: the MCP throttles frames.
+- **Playwright** is the root dev dependency `playwright-core`; `leclap capture` loads it from the repository. Use it rather than a Playwright MCP session: the MCP throttles frames.
 - **Viewports**: the `viewports` of `leclap.config.json`, `desktop` 1280×720 and `phone` 390×844. Record with `recordVideo: { dir, size }` equal to the viewport, so the capture is the size `leclap validate` expects. Light theme unless the change is about the night theme; then record both.
-- **Record the pointer.** Playwright never paints the mouse. Create the recorder right after `context.newPage()`: `const cursor = recordCursor(page, { size })` from [`scripts/evidence/capture-cursor.mjs`](../../../scripts/evidence/capture-cursor.mjs) (vendored from LeClap). Move and click only through it (`await cursor.move(x, y)`, `await cursor.click(locator)`), with few long moves (about 10 to 12 steps) onto what the frames show: hover what has a hover, click what reacts. Write `JSON.stringify(cursor.track())` beside the capture as `<viewport>-<side>.cursor.json` and name it as that side's `cursor`. Both sides of a compare get a track from the same flow.
+- **Record the pointer.** Playwright never paints the mouse. Write a flow file whose default export is `async ({ page, cursor, viewport, baseUrl }) => { … }`: it calls `page.goto('/blog')` itself and moves or clicks only through `cursor` (`await cursor.move(x, y)`, `await cursor.click(locator)`), with few long moves (about 10 to 12 steps) onto what the frames show: hover what has a hover, click what reacts. `leclap capture <before|after> --flow <file> --base-url http://localhost:<port> --cursor --content <content.json> --raw-dir build/evidence/<pr-slug>` records the viewports of the project file (`--config` points at another one) into `<viewport>-<side>.webm` with its `<viewport>-<side>.cursor.json`, and names both in the content file's side (the content file must list every recorded viewport, and a walkthrough's only side is `before`). Both sides of a compare get a track from the same flow. A script that must drive Playwright itself imports `recordCursor` from `ffmpeg-video-composer` (a root dev dependency).
 - **Walkthrough steps** get a `focus` (`{ x, y, w, h }`, capture pixels from `locator.boundingBox()`), read while the step's element is on screen: it spotlights the region under the caption. With the house `cursor.synthesize`, a capture without a track still gets a cursor that glides to each focus; a recorded track wins.
-- **Model**: [`.github/pr-media/leclap-evidence/record.mjs`](../../../.github/pr-media/leclap-evidence/record.mjs) records a walkthrough of the blog, its pointer track and its step rects.
+- **Model**: [`.github/pr-media/leclap-evidence/flow.mjs`](../../../.github/pr-media/leclap-evidence/flow.mjs) walks the blog and writes its step rects; the run is `pnpm exec leclap capture before --flow .github/pr-media/leclap-evidence/flow.mjs --config .github/pr-media/leclap-evidence/capture.config.json --base-url http://localhost:<port> --cursor --content .github/pr-media/leclap-evidence/content.json --raw-dir build/evidence/leclap-evidence`. `leclap capture` also takes `--highlight`, `--redact` and `--focus zoom|spotlight`, so a rect comes from the DOM instead of `boundingBox()` by hand.
 
 ### Redact
 
@@ -77,11 +77,11 @@ Keep raw captures in `build/evidence/<pr-slug>/` (git-ignored). The content file
 
 ## 4. Validate and render
 
-Run from the repository root, so the house file and its `assets` (`packages/front/public`) and `fonts` (`packages/front/src/assets/fonts`) resolve. The poster and preview need an FFmpeg with `libwebp` on `PATH` (the text is HTML, so no `drawtext`; `npx -y @leclap/cli@0.8.1 diagnose` says what yours can do).
+Run from the repository root, so the house file and its `assets` (`packages/front/public`) and `fonts` (`packages/front/src/assets/fonts`) resolve. The poster and preview need an FFmpeg with `libwebp` on `PATH` (the text is HTML, so no `drawtext`; `pnpm exec leclap diagnose` says what yours can do).
 
 ```bash
-npx -y @leclap/cli@0.8.1 validate evidence --content .github/pr-media/<pr-slug>/content.json
-npx -y @leclap/cli@0.8.1 render evidence --content .github/pr-media/<pr-slug>/content.json \
+pnpm exec leclap validate evidence --content .github/pr-media/<pr-slug>/content.json
+pnpm exec leclap render evidence --content .github/pr-media/<pr-slug>/content.json \
   --poster --manifest --qc --max-size 10 -o .github/pr-media/<pr-slug>/gutenku-pr-<n>-evidence.mp4
 ```
 
@@ -91,8 +91,8 @@ npx -y @leclap/cli@0.8.1 render evidence --content .github/pr-media/<pr-slug>/co
 
 ## 5. Store and attach
 
-- Commit `record.mjs`, `content.json`, the `.mp4` (under 10 MB) and its `.webp` poster under `.github/pr-media/<pr-slug>/`. Raw captures and scratch renders stay in `build/`.
-- **Inline player**: only a `https://github.com/user-attachments/assets/<id>` URL on its own line plays in a description, and only a logged-in browser can create one (no API). Push the `.mp4`, open the pull request in your own browser, paste LeClap's [`attach-github.js`](https://github.com/heristop/leclap/blob/main/examples/evidence-ci/attach-github.js) in the console (or the agent's browser tool) and run `await attachVideo('<raw.githubusercontent.com URL of the mp4, pinned to the full commit SHA>')`. It uploads through the comment box without posting, and returns the URL.
+- Commit `flow.mjs`, `content.json`, the `.mp4` (under 10 MB) and its `.webp` poster under `.github/pr-media/<pr-slug>/`. Raw captures and scratch renders stay in `build/`.
+- **Inline player**: only a `https://github.com/user-attachments/assets/<id>` URL on its own line plays in a description, and only a logged-in browser can create one (no API). Push the `.mp4`, open the pull request in your own browser, run `pnpm exec leclap attach github --script`, paste its output in the console (or the agent's browser tool) and run `await attachVideo('<raw.githubusercontent.com URL of the mp4, pinned to the full commit SHA>')`. It uploads through the comment box without posting, and returns the URL.
 - **Fallback** until then: the poster linked to the committed `.mp4`, both pinned to the full commit SHA.
 - No GIF.
 

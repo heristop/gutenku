@@ -5,16 +5,13 @@
 //
 // Writes build/evidence/leclap-evidence/samples/ and prints the times and rects the content files use.
 import { mkdir, readdir, rename, rm, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { recordCursor } from '../../../../scripts/evidence/capture-cursor.mjs';
+import { recordCursor } from 'ffmpeg-video-composer';
+import { chromium } from 'playwright-core';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const out = join(root, 'build/evidence/leclap-evidence/samples');
-const { chromium } = createRequire(join(root, 'build/evidence-tools/'))(
-  'playwright',
-);
 const base = process.env.BASE_URL ?? 'http://localhost:5173';
 const article = '/blog/gutenku-technical-deep-dive';
 

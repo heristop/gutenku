@@ -53,8 +53,8 @@
       ],
       "sides": [
         {
-          "capture": "../../../build/evidence/leclap-evidence/desktop.webm",
-          "cursor": "../../../build/evidence/leclap-evidence/desktop.cursor.json",
+          "capture": "../../../build/evidence/leclap-evidence/desktop-before.webm",
+          "cursor": "../../../build/evidence/leclap-evidence/desktop-before.cursor.json",
           "trim": 1,
           "pane": {
             "title": "The journal, read with a pointer"
