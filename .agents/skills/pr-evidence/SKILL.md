@@ -7,7 +7,7 @@ description: Use when opening or updating a pull request whose diff changes what
 
 A pull request that changes the front end is easier to review when it shows the change. GutenKu renders that proof with [LeClap](https://github.com/heristop/leclap): two runs of the same flow (the merge base and the branch), side by side in a short video, or a captioned walkthrough when there is nothing to compare. The house style is the root [`leclap.config.json`](../../../leclap.config.json); each pull request writes one content file.
 
-Pinned CLI: **`@leclap/cli@0.8.0`**, run with `npx -y @leclap/cli@0.8.0 …` (no dependency to install). The full reference of every key is LeClap's [`docs/evidence-video.md`](https://github.com/heristop/leclap/blob/main/docs/evidence-video.md).
+Pinned CLI: **`@leclap/cli@0.8.1`**, run with `npx -y @leclap/cli@0.8.1 …` (no dependency to install). The full reference of every key is LeClap's [`docs/evidence-video.md`](https://github.com/heristop/leclap/blob/main/docs/evidence-video.md).
 
 ## When to film
 
@@ -77,11 +77,11 @@ Keep raw captures in `build/evidence/<pr-slug>/` (git-ignored). The content file
 
 ## 4. Validate and render
 
-Run from the repository root, so the house file and its `assets` (`packages/front/public`) and `fonts` (`packages/front/src/assets/fonts`) resolve. The cards need an FFmpeg with `drawtext` on `PATH` (`npx -y @leclap/cli@0.8.0 diagnose` says what yours can do).
+Run from the repository root, so the house file and its `assets` (`packages/front/public`) and `fonts` (`packages/front/src/assets/fonts`) resolve. The poster and preview need an FFmpeg with `libwebp` on `PATH` (the text is HTML, so no `drawtext`; `npx -y @leclap/cli@0.8.1 diagnose` says what yours can do).
 
 ```bash
-npx -y @leclap/cli@0.8.0 validate evidence --content .github/pr-media/<pr-slug>/content.json
-npx -y @leclap/cli@0.8.0 render evidence --content .github/pr-media/<pr-slug>/content.json \
+npx -y @leclap/cli@0.8.1 validate evidence --content .github/pr-media/<pr-slug>/content.json
+npx -y @leclap/cli@0.8.1 render evidence --content .github/pr-media/<pr-slug>/content.json \
   --poster --manifest --qc --max-size 10 -o .github/pr-media/<pr-slug>/gutenku-pr-<n>-evidence.mp4
 ```
 
