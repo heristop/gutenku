@@ -7,7 +7,7 @@ description: Use when opening or updating a pull request whose diff changes what
 
 A pull request that changes the front end is easier to review when it shows the change. GutenKu renders that proof with [LeClap](https://github.com/heristop/leclap): two runs of the same flow (the merge base and the branch), side by side in a short video, or a captioned walkthrough when there is nothing to compare. The house style is the root [`leclap.config.json`](../../../leclap.config.json); each pull request writes one content file.
 
-CLI: **`@leclap/cli` 0.9.0**, a root dev dependency (with `playwright-core`, which `leclap capture` drives), run with `pnpm exec leclap …`. Install Chromium once with `pnpm exec playwright-core install chromium` if no browser is cached. The full reference of every key is LeClap's [`docs/evidence-video.md`](https://github.com/heristop/leclap/blob/main/docs/evidence-video.md).
+CLI: **`@leclap/cli` 0.10.0**, a root dev dependency (with `playwright-core`, which `leclap capture` drives), run with `pnpm exec leclap …`. Install Chromium once with `pnpm exec playwright-core install chromium` if no browser is cached. The full reference of every key is LeClap's [`docs/evidence-video.md`](https://github.com/heristop/leclap/blob/main/docs/evidence-video.md).
 
 ## When to film
 
