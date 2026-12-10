@@ -18,7 +18,7 @@
       ],
       "sides": [
         {
-          "capture": "../../../../build/evidence/leclap-evidence/samples/phone.webm",
+          "capture": "../../../../build/evidence/leclap-evidence/samples/phone-before.webm",
           "trim": 2,
           "redact": [{ "x": 70, "y": 274, "w": 293, "h": 33 }],
           "pane": { "title": "The article on a phone" }

@@ -12,16 +12,16 @@
       "freeze": { "at": 4.2 },
       "sides": [
         {
-          "capture": "../../../../build/evidence/leclap-evidence/samples/desktop-day.webm",
-          "cursor": "../../../../build/evidence/leclap-evidence/samples/desktop-day.cursor.json",
+          "capture": "../../../../build/evidence/leclap-evidence/samples/desktop-before.webm",
+          "cursor": "../../../../build/evidence/leclap-evidence/samples/desktop-before.cursor.json",
           "trim": 1.3,
           "highlight": { "x": 391, "y": 135, "w": 562, "h": 116 },
           "callout": "Ink on paper",
           "pane": { "title": "By day", "desc": "Sumi ink on warm paper." }
         },
         {
-          "capture": "../../../../build/evidence/leclap-evidence/samples/desktop-night.webm",
-          "cursor": "../../../../build/evidence/leclap-evidence/samples/desktop-night.cursor.json",
+          "capture": "../../../../build/evidence/leclap-evidence/samples/desktop-after.webm",
+          "cursor": "../../../../build/evidence/leclap-evidence/samples/desktop-after.cursor.json",
           "trim": 0.14,
           "highlight": { "x": 391, "y": 135, "w": 562, "h": 116 },
           "callout": "Gofun white on sumi",
