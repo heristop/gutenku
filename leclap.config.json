@@ -1,0 +1,58 @@
+{
+  "project": {
+    "name": "GutenKu"
+  },
+  "assets": "packages/front/public",
+  "fonts": "packages/front/src/assets/fonts",
+  "brand": {
+    "icon": "packages/front/public/android-chrome-512x512.png"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "evidence": {
+    "fonts": [
+      {
+        "family": "JMH Typewriter",
+        "src": "JMH Typewriter.ttf",
+        "weight": 400
+      }
+    ],
+    "theme": {
+      "surface": "#f5efe3",
+      "card": "#f9f5ec",
+      "letterbox": "#ece4d6",
+      "hairline": "#d9cdb9",
+      "ink": "#27221f",
+      "inkSubtle": "#5d544c",
+      "inkFaint": "#5d544c",
+      "before": "#bc2d29",
+      "after": "#264348",
+      "neutral": "#5d544c",
+      "accent": "#bc2d29",
+      "onAccent": "#f8f4ec",
+      "displayFont": "JMH Typewriter",
+      "bodyFont": "JMH Typewriter",
+      "monoFont": "JMH Typewriter",
+      "labelFont": "JMH Typewriter"
+    },
+    "cursor": {
+      "follow": "page",
+      "synthesize": true,
+      "click": {
+        "effect": "ripple",
+        "color": "#264348",
+        "sound": true
+      }
+    }
+  }
+}

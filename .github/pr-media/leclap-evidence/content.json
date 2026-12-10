@@ -1,0 +1,74 @@
+{
+  "ticket": "GutenKu #241",
+  "summary": "Pull requests now carry a LeClap video: here, the journal flow",
+  "intro": {
+    "headline": "Evidence, typed"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "mode": "walkthrough",
+      "clipSeconds": 8.4,
+      "steps": [
+        {
+          "at": 1.2,
+          "text": "Open an article from the journal",
+          "focus": {
+            "x": 416,
+            "y": 373,
+            "w": 363,
+            "h": 101
+          }
+        },
+        {
+          "at": 3.0,
+          "text": "It opens on its title",
+          "focus": {
+            "x": 389,
+            "y": 135,
+            "w": 566,
+            "h": 116
+          }
+        },
+        {
+          "at": 5.6,
+          "text": "The contents rail jumps to a section",
+          "focus": {
+            "x": 1037,
+            "y": 458,
+            "w": 214,
+            "h": 49
+          }
+        },
+        {
+          "at": 6.7,
+          "text": "and marks where you are reading",
+          "focus": {
+            "x": 1037,
+            "y": 105,
+            "w": 214,
+            "h": 49
+          }
+        }
+      ],
+      "sides": [
+        {
+          "capture": "../../../build/evidence/leclap-evidence/desktop-before.webm",
+          "cursor": "../../../build/evidence/leclap-evidence/desktop-before.cursor.json",
+          "trim": 1,
+          "pane": {
+            "title": "The journal, read with a pointer"
+          }
+        }
+      ]
+    }
+  ],
+  "synthesis": {
+    "title": "In short",
+    "points": [
+      "leclap.config.json holds the GutenKu house look",
+      "The pr-evidence skill records, validates and renders",
+      "Each PR commits its script and video under .github/pr-media"
+    ]
+  }
+}
