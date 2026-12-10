@@ -6,7 +6,7 @@
 // `before` side, the night side the `after` side of compare.content.json; the first run needs
 // `npx -y playwright-core@^1.65 install chromium` if no browser is cached:
 //
-//   CAPTURE='npx -y -p @leclap/cli@^0.10.0 -p playwright-core@^1.65 leclap capture'
+//   CAPTURE='npx -y -p @leclap/cli@0.10.1 -p playwright-core@^1.65 leclap capture'
 //   $CAPTURE before --flow .github/pr-media/leclap-evidence/samples/blog-theme.mjs \
 //     --config .github/pr-media/leclap-evidence/capture.config.json --base-url http://localhost:<port> --cursor \
 //     --content .github/pr-media/leclap-evidence/samples/compare.content.json --raw-dir build/evidence/leclap-evidence/samples

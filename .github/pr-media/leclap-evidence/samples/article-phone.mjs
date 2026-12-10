@@ -5,7 +5,7 @@
 // Run from the repository root, with the front on a free port (see .agents/skills/pr-evidence). phone.config.json holds
 // the phone viewport alone, which is all phone.content.json lists:
 //
-//   npx -y -p @leclap/cli@^0.10.0 -p playwright-core@^1.65 leclap capture before \
+//   npx -y -p @leclap/cli@0.10.1 -p playwright-core@^1.65 leclap capture before \
 //     --flow .github/pr-media/leclap-evidence/samples/article-phone.mjs \
 //     --config .github/pr-media/leclap-evidence/samples/phone.config.json --base-url http://localhost:<port> \
 //     --redact '[data-evidence="byline"]' \
