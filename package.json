@@ -25,11 +25,13 @@
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^21.2.4",
+    "@leclap/cli": "0.12.1",
     "dependency-cruiser": "^18.9.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
+    "playwright-core": "1.65.1",
     "tsdown": "0.23.7"
   }
 }
