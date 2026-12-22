@@ -24,6 +24,7 @@ allowBuilds:
   cwebp-bin: true
   cypress: true
   esbuild: true
+  ffmpeg-static: false
   gifsicle: true
   jpegtran-bin: true
   mongodb-memory-server: true
@@ -37,6 +38,8 @@ minimumReleaseAgeExclude:
   - tsdown@0.23.2
   - katex@0.19.1
   - graphql@16.15.0
+  - '@leclap/cli@0.12.1'
+  - ffmpeg-video-composer@3.8.1
 
 patchedDependencies:
   vite-ssg@28.3.0: patches/vite-ssg@28.3.0.patch
